@@ -117,3 +117,4 @@ inotify_rm_watch: 1
 shutdown: 1
 getppid: 1
 uname: 1
+execveat: arg0 == -100 && arg4 == 0 || arg0 == 0xffffff9c && arg4 == 0
