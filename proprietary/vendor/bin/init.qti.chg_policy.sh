@@ -10,8 +10,9 @@
 
 export PATH=/vendor/bin
 
-# Rhodep uses the in-kernel discrete charger policy, not the SMB5 optimizer.
-if [ "$(getprop ro.product.vendor.device)" = "rhodep" ]; then
+# Rhodep and rhodei use the in-kernel discrete charger policy, not the SMB5 optimizer.
+device_name=$(getprop ro.product.vendor.device)
+if [ "$device_name" = "rhodep" ] || [ "$device_name" = "rhodei" ]; then
     setprop persist.vendor.hvdcp_opti.start 2
     exit 0
 fi
